@@ -1,0 +1,239 @@
+<!doctype html>
+<!--
+HTML FILE - hisson ki list:
+  1. HEAD (title, font, CSS connect)
+  2. UPAR KA NAVBAR (mobile)
+  3. SIDE MENU
+  4. MENU: DIRECTORY
+  5. MENU: EXPORT / IMPORT / RESET
+  6. MENU: THEME
+  7. MENU: LOCAL STORAGE SYNC
+  8. ADD NEW USER FORM
+  9. SEARCH, TABS AUR TABLE
+  10. COLOR WHEEL POPUP
+  11. DELETE POPUP
+  12. CHHOTA MESSAGE (toast)
+  13. JAVASCRIPT CONNECT
+-->
+<html lang="en">
+
+  <!-- ==================== 1. HEAD (title, font, CSS connect) ==================== -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DirectoryX</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <!-- ==================== 2. UPAR KA NAVBAR (mobile) ==================== -->
+    <header class="mobile-header">
+      <div class="brand-logo-sm">
+        <span class="brand-icon">DX</span>
+        <span class="wordmark">Directory<b>X</b></span>
+      </div>
+      <button type="button" class="menu-toggle-btn" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    </header>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="app-shell">
+
+      <!-- ==================== 3. SIDE MENU ==================== -->
+      <aside class="vertical-navbar" id="verticalNavbar">
+        <div class="nav-top">
+          <div class="brand">
+            <div class="brand-icon">DX</div>
+            <div class="brand-text">
+              <span class="brand-name wordmark">Directory<b>X</b></span>
+            </div>
+          </div>
+          <button type="button" class="collapse-btn" id="collapseNavBtn" title="Toggle sidebar">☰</button>
+        </div>
+
+        <nav class="nav-menu">
+
+          <!-- ==================== 4. MENU: DIRECTORY ==================== -->
+          <div class="nav-section-label">DIRECTORY</div>
+          <button type="button" class="nav-item active" data-filter="all">
+            <span class="nav-icon">👥</span>
+            <span class="nav-label">All Users</span>
+            <span class="nav-badge" id="navCountAll">0</span>
+          </button>
+          <button type="button" class="nav-item" data-filter="login">
+            <span class="nav-icon">🟢</span>
+            <span class="nav-label">Login</span>
+            <span class="nav-badge badge-green" id="navCountLogin">0</span>
+          </button>
+          <button type="button" class="nav-item" data-filter="logout">
+            <span class="nav-icon">🔴</span>
+            <span class="nav-label">Logout</span>
+            <span class="nav-badge badge-red" id="navCountLogout">0</span>
+          </button>
+
+
+          <!-- ==================== 5. MENU: EXPORT / IMPORT / RESET ==================== -->
+          <div class="nav-section-label">QUICK TOOLS</div>
+          <button type="button" class="nav-item" id="exportCsvBtn">
+            <span class="nav-icon">⬇️</span>
+            <span class="nav-label">Export CSV</span>
+          </button>
+          <button type="button" class="nav-item" id="importCsvBtn">
+            <span class="nav-icon">📤</span>
+            <span class="nav-label">Import CSV</span>
+          </button>
+          <input
+            type="file"
+            id="csvFileInput"
+            accept=".csv,text/csv,text/comma-separated-values,application/csv,application/vnd.ms-excel,text/plain"
+            style="display: none"
+          />
+          <button type="button" class="nav-item" id="resetColorsBtn">
+            <span class="nav-icon">🎨</span>
+            <span class="nav-label">Reset Colors</span>
+          </button>
+
+          <!-- ==================== 6. MENU: THEME ==================== -->
+          <div class="nav-section-label">THEME</div>
+          <div class="theme-row" id="themeRow"></div>
+        </nav>
+
+
+        <!-- ==================== 7. MENU: LOCAL STORAGE SYNC ==================== -->
+        <div class="nav-footer">
+          <div class="live-indicator">
+            <span class="pulse-dot"></span>
+            <span class="nav-label">Local Storage Sync</span>
+          </div>
+        </div>
+      </aside>
+
+
+      <!-- ==================== 8. ADD NEW USER FORM ==================== -->
+      <main class="main-workspace">
+        <div class="container">
+          <div class="card">
+            <h2>Add New User</h2>
+            <form id="userForm">
+              <div class="form-group">
+                <label for="userName">Full Name</label>
+                <input type="text" id="userName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="userEmail">Email Address</label>
+                <input type="email" id="userEmail" required />
+              </div>
+
+              <!-- Custom Pill Toggle Status Selector -->
+              <div class="form-group">
+                <label>Status</label>
+                <input type="hidden" id="userStatus" value="login" />
+                <div class="status-segmented" id="statusSegmented">
+                  <button type="button" class="status-option active-login" data-status="login">
+                    <span class="status-dot green"></span>
+                    <span>Login</span>
+                  </button>
+                  <button type="button" class="status-option" data-status="logout">
+                    <span class="status-dot red"></span>
+                    <span>Logout</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Avatar color</label>
+                <div class="color-row" id="mainSwatches">
+                  <button type="button" class="more-btn" id="openCustomPickerBtn" title="Choose custom color">
+                    +
+                  </button>
+                </div>
+                <label class="photo-btn" id="addPhotoBtn" for="photoInput" tabindex="0"></label>
+                <input type="file" id="photoInput" class="photo-input" accept="image/*" />
+              </div>
+
+              <div class="custom-fields-section">
+                <div class="custom-fields-header">
+                  <span class="custom-fields-title">Custom Columns</span>
+                  <button type="button" class="add-field-btn" id="addCustomFieldBtn">+ Add Field</button>
+                </div>
+                <div class="custom-fields-list" id="customFieldsList"></div>
+              </div>
+
+              <button type="submit" class="btn-primary">+ Add user</button>
+            </form>
+          </div>
+
+
+          <!-- ==================== 9. SEARCH, TABS AUR TABLE ==================== -->
+          <div class="right-panel">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="searchInput" placeholder="Search name, email, phone, age..." />
+            </div>
+
+            <div class="tabs">
+              <button type="button" class="tab active" data-filter="all">
+                All (<span id="countAll">0</span>)
+              </button>
+              <button type="button" class="tab" data-filter="login">
+                Login (<span id="countLogin">0</span>)
+              </button>
+              <button type="button" class="tab" data-filter="logout">
+                Logout (<span id="countLogout">0</span>)
+              </button>
+            </div>
+
+            <div class="table-card" id="tableContainer"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+
+    <!-- ==================== 10. COLOR WHEEL POPUP ==================== -->
+    <div class="picker-modal-overlay" id="pickerModal">
+      <div class="picker-modal-card">
+        <div class="picker-badge">Soft Pastel Colors Only</div>
+        <div class="wheel-stage" id="wheelStage">
+          <canvas id="colorWheelCanvas" width="500" height="500"></canvas>
+          <div class="hue-knob" id="hueKnob"></div>
+          <div class="sv-knob" id="svKnob"></div>
+        </div>
+
+        <div class="hex-preview-row">
+          <div class="selected-color-pill" id="selectedColorPill" style="background: #ede9fe"></div>
+          <input type="text" class="hex-input-box" id="hexCodeInput" value="#EDE9FE" maxlength="7" readonly />
+        </div>
+
+        <div class="modal-footer-btns">
+          <button type="button" class="modal-cancel-btn" id="cancelPickerBtn">Cancel</button>
+          <button type="button" class="modal-apply-btn" id="applyPickerBtn">Add & Select</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== 11. DELETE POPUP ==================== -->
+    <div class="del-overlay" id="delModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+      <div class="del-card">
+        <div class="del-avatar" id="delAvatar"></div>
+        <h3 id="delTitle"></h3>
+        <p id="delEmail"></p>
+        <p class="del-note">This user will be removed permanently</p>
+        <div class="del-btns">
+          <button type="button" id="delKeep">Cancel</button>
+          <button type="button" id="delYes">Yes, delete</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ==================== 12. CHHOTA MESSAGE (toast) ==================== -->
+    <div class="toast" id="toastMsg">Color removed from bar</div>
+
+
+    <!-- ==================== 13. JAVASCRIPT CONNECT ==================== -->
+    <script src="script.js"></script>
+  </body>
+</html>
