@@ -1,0 +1,1409 @@
+/*
+CSS FILE - design. Note: ek hi cheez do jagah likhi ho to NEECHE wali lagti hai.
+Hisson ki list:
+  1. THEME COLORS AUR BASIC SETTING
+  2. UPAR KA NAVBAR
+  3. SIDE MENU
+  4. MENU KA PEECHE WALA PARDA AUR MOBILE SIZE
+  5. PAGE LAYOUT AUR CARD
+  6. FORM KE BOX
+  7. LOGIN / LOGOUT SWITCH
+  8. AVATAR COLOR BAR
+  9. CUSTOM COLUMNS
+  10. COLOR WHEEL POPUP
+  11. ADD USER BUTTON
+  12. SEARCH AUR TABS
+  13. TABLE
+  14. TABLE KE LOGIN/LOGOUT AUR DELETE BUTTON
+  15. KHALI LIST
+  16. CHHOTA MESSAGE (toast)
+  17. DELETE POPUP
+  18. THEME BUTTONS AUR TAP ANIMATION
+  19. PROFILE PHOTO, TAP HIGHLIGHT AUR BORDER
+  20. COLOR BAR: EK ROW AUR SCROLL
+  21. UPLOAD PICS BUTTON
+  22. GREEN LIGHT AUR NAAM CENTER
+  23. DIRECTORYX NAAM KA STYLE
+  24. MENU SCROLL AUR THEME ROW
+  25. X KA COLOR AUR AAKHRI COLOR BAR SETTING
+*/
+
+/* ==================== 1. THEME COLORS AUR BASIC SETTING ==================== */
+:root {
+  --primary: #0f7653;
+  --primary-hover: #0b5d41;
+  --tint: #ecfdf5;
+  --btn: #0f7653;
+  --btn-hover: #0b5d41;
+  --on-btn: #ffffff;
+  --tint-2: #d1fae5;
+  --bg: #f6f8f7;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #1e293b;
+  --muted: #64748b;
+  --nav-width: 235px;
+  --nav-collapsed: 74px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+
+/* ==================== 2. UPAR KA NAVBAR ==================== */
+.mobile-header {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+
+.brand-logo-sm {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text);
+}
+
+.menu-toggle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 19px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.menu-toggle-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+
+/* ==================== 3. SIDE MENU ==================== */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.vertical-navbar {
+  width: var(--nav-width);
+  background: #ffffff;
+  border-right: 1px solid var(--border);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  transition:
+    width 0.25s ease,
+    transform 0.25s ease;
+  z-index: 950;
+  flex-shrink: 0;
+}
+
+.vertical-navbar.collapsed {
+  width: var(--nav-collapsed);
+}
+
+.vertical-navbar.collapsed .brand-text,
+.vertical-navbar.collapsed .nav-label,
+.vertical-navbar.collapsed .nav-badge,
+.vertical-navbar.collapsed .nav-section-label {
+  display: none;
+}
+
+.vertical-navbar.collapsed .nav-top {
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vertical-navbar.collapsed .nav-item {
+  justify-content: center;
+  padding: 11px;
+}
+
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--btn);
+  color: var(--on-btn);
+  font-weight: 800;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.collapse-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collapse-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  color: #94a3b8;
+  padding: 10px 10px 4px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background: #f1f5f9;
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--tint);
+  color: var(--primary);
+}
+
+.nav-icon {
+  font-size: 15px;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.nav-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.nav-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.nav-badge.badge-green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.nav-badge.badge-red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.nav-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px var(--tint-2);
+  flex-shrink: 0;
+}
+
+
+/* ==================== 4. MENU KA PEECHE WALA PARDA AUR MOBILE SIZE ==================== */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 940;
+}
+
+.sidebar-backdrop.open {
+  display: block;
+}
+
+@media all /* har device par phone wala layout */ {
+  .mobile-header {
+    display: flex;
+  }
+  .vertical-navbar {
+    position: fixed;
+    right: 0;
+    left: auto;
+    top: 0;
+    border-right: none;
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+  }
+  .vertical-navbar.mobile-open {
+    transform: translateX(0);
+  }
+  .collapse-btn {
+    display: none;
+  }
+}
+
+
+/* ==================== 5. PAGE LAYOUT AUR CARD ==================== */
+.main-workspace {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media all /* har device par phone wala layout */ {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+
+/* ==================== 6. FORM KE BOX ==================== */
+.form-group {
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.label-hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+input[type="text"],
+input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--primary);
+}
+
+
+/* ==================== 7. LOGIN / LOGOUT SWITCH ==================== */
+.status-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1.5px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+}
+
+.status-option.active-login {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.status-option.active-logout {
+  background: #fee2e2;
+  color: #dc2626;
+  border-color: #fca5a5;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status-dot.green {
+  background: #16a34a;
+}
+.status-dot.red {
+  background: #dc2626;
+}
+
+
+/* ==================== 8. AVATAR COLOR BAR ==================== */
+.color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.swatch {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  color: #1e293b;
+  transition: transform 0.15s;
+  flex-shrink: 0;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.swatch:hover {
+  transform: scale(1.08);
+}
+
+.swatch.active {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px #ffffff inset;
+}
+
+.more-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px dashed #94a3b8;
+  background: #ffffff;
+  color: #475569;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.more-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: scale(1.08);
+}
+
+
+/* ==================== 9. CUSTOM COLUMNS ==================== */
+.custom-fields-section {
+  border-top: 1px dashed var(--border);
+  padding-top: 12px;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+.custom-fields-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.custom-fields-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.add-field-btn {
+  background: var(--tint);
+  color: var(--primary);
+  border: 1px solid var(--tint-2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.add-field-btn:hover {
+  background: var(--tint-2);
+}
+
+.custom-fields-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.custom-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 28px;
+  gap: 6px;
+  align-items: center;
+}
+
+.custom-field-row input {
+  padding: 8px 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+.remove-field-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.remove-field-btn:hover {
+  background: #fecaca;
+}
+
+
+/* ==================== 10. COLOR WHEEL POPUP ==================== */
+.picker-modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.picker-modal-overlay.open {
+  display: flex;
+}
+
+.picker-modal-card {
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.picker-badge {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--tint);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.wheel-stage {
+  position: relative;
+  width: 250px;
+  height: 250px;
+  margin-bottom: 18px;
+  touch-action: none;
+  user-select: none;
+}
+
+#colorWheelCanvas {
+  width: 250px;
+  height: 250px;
+  display: block;
+  cursor: crosshair;
+}
+
+.hue-knob {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background: #ffccd5;
+}
+
+.sv-knob {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #64748b;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hex-preview-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  background: #f8fafc;
+}
+
+.selected-color-pill {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+.hex-input-box {
+  flex: 1;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  outline: none;
+  padding-right: 28px;
+}
+
+.modal-footer-btns {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+}
+
+.modal-cancel-btn {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-apply-btn {
+  flex: 1.4;
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: var(--btn);
+  color: var(--on-btn);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-apply-btn:hover {
+  background: var(--btn-hover);
+}
+
+
+/* ==================== 11. ADD USER BUTTON ==================== */
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  background: var(--btn);
+  color: var(--on-btn);
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background: var(--btn-hover);
+}
+
+
+/* ==================== 12. SEARCH AUR TABS ==================== */
+.right-panel {
+  min-width: 0;
+}
+
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.search-box input {
+  padding-left: 36px;
+  background: #ffffff;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tabs {
+  display: inline-flex;
+  background: #e9eeec;
+  padding: 4px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+  gap: 4px;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #ffffff;
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==================== 13. TABLE ==================== */
+.table-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.directory-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: max-content;
+}
+
+.directory-table th {
+  background: #f8fafc;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.directory-table td {
+  padding: 14px 18px;
+  font-size: 14px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.directory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  flex-shrink: 0;
+}
+
+.muted-cell {
+  color: #94a3b8;
+}
+
+
+/* ==================== 14. TABLE KE LOGIN/LOGOUT AUR DELETE BUTTON ==================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.12s;
+}
+
+.badge:hover {
+  transform: scale(1.03);
+}
+
+.badge.login {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.badge.logout {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.login .dot {
+  background: #16a34a;
+}
+.logout .dot {
+  background: #dc2626;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+}
+
+.delete-btn:hover {
+  color: #ef4444;
+}
+
+
+/* ==================== 15. KHALI LIST ==================== */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--tint);
+  color: var(--primary);
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 300px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+
+/* ==================== 16. CHHOTA MESSAGE (toast) ==================== */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #1e293b;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ==================== 17. DELETE POPUP ==================== */
+.del-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1100;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.25s;
+}
+.del-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.del-card {
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 28px;
+  padding: 0 22px 20px;
+  text-align: center;
+  transform: translateY(60px) scale(0.94);
+  transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.del-overlay.open .del-card {
+  transform: none;
+}
+.del-avatar {
+  width: 76px;
+  height: 76px;
+  margin: -38px auto 12px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  position: relative;
+}
+.del-card h3 {
+  font-size: 19px;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.del-card p {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.del-note {
+  margin: 12px 0 16px;
+  padding: 8px;
+  border-radius: 10px;
+  background: #fef2f2;
+  color: #dc2626 !important;
+}
+.del-btns {
+  display: flex;
+  gap: 10px;
+}
+.del-btns button {
+  flex: 1;
+  padding: 13px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#delKeep {
+  background: var(--tint);
+  color: var(--primary);
+}
+#delYes {
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #fff;
+}
+
+/* ==================== 18. THEME BUTTONS AUR TAP ANIMATION ==================== */
+.theme-row {
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px;
+}
+.theme-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+#customThemeBtn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 2px solid #1e293b;
+  background: #ffffff;
+  box-shadow: none;
+  color: #1e293b;
+  font-size: 21px;
+  line-height: 1;
+}
+#customThemeBtn::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  pointer-events: none;
+  opacity: 0;
+}
+#customThemeBtn.active {
+  border: 2px solid #1e293b;
+  background: var(--plus);
+  box-shadow:
+    inset 0 0 0 3px var(--plus),
+    inset 0 0 0 5px #ffffff;
+  color: #ffffff;
+  text-shadow: 0 0 3px rgba(15, 23, 42, 0.45);
+}
+.theme-row .theme-btn {
+  position: relative;
+}
+.theme-row .theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid #64748b;
+  pointer-events: none;
+  opacity: 0;
+}
+.theme-row .theme-btn.pop {
+  animation: plus-pop 0.45s ease-out;
+}
+.theme-row .theme-btn.pop::after {
+  animation: plus-ripple 0.45s ease-out;
+}
+@keyframes plus-pop {
+  40% {
+    transform: scale(1.18);
+  }
+  70% {
+    transform: scale(0.94);
+  }
+}
+@keyframes plus-ripple {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #customThemeBtn,
+  #customThemeBtn::after {
+    animation: none;
+  }
+  #customThemeBtn::after {
+    opacity: 0;
+  }
+}
+.theme-btn.active {
+  box-shadow: 0 0 0 2px var(--text);
+}
+.vertical-navbar.collapsed .theme-row {
+  display: none;
+}
+
+
+/* ==================== 19. PROFILE PHOTO, TAP HIGHLIGHT AUR BORDER ==================== */
+img.avatar {
+  object-fit: cover;
+}
+.photo-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.container > * {
+  min-width: 0;
+}
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+label,
+.badge,
+.swatch {
+  -webkit-user-select: none;
+  user-select: none;
+}
+button:focus:not(:focus-visible),
+label:focus:not(:focus-visible) {
+  outline: none;
+}
+td .avatar {
+  box-sizing: border-box;
+  border: 3px solid;
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+td img.avatar {
+  padding: 2px;
+  background: #ffffff;
+}
+
+/* ==================== 20. COLOR BAR: EK ROW AUR SCROLL ==================== */
+.color-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 5px 2px;
+  scrollbar-width: none;
+}
+.color-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== 21. UPLOAD PICS BUTTON ==================== */
+.photo-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  margin: 12px 0 4px;
+  padding: 6px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--btn);
+  color: var(--on-btn);
+  font-size: 15px;
+  font-weight: 600;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 2px var(--btn);
+}
+.photo-btn:hover {
+  background: var(--btn-hover);
+}
+.photo-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  object-fit: cover;
+}
+
+
+/* ==================== 22. GREEN LIGHT AUR NAAM CENTER ==================== */
+.pulse-dot {
+  box-shadow: none !important;
+}
+.brand-logo-sm > span:not(.brand-icon) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.vertical-navbar:not(.collapsed) .brand {
+  position: relative;
+  flex: 1;
+}
+.vertical-navbar:not(.collapsed) .brand-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+/* ==================== 23. DIRECTORYX NAAM KA STYLE ==================== */
+.wordmark {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+  line-height: 1;
+  color: var(--text);
+}
+.wordmark b {
+  display: inline-block;
+  margin-left: 2px;
+  font-size: 30px;
+  font-weight: 900;
+  font-style: normal;
+  color: var(--primary);
+  vertical-align: -2px;
+}
+.wordmark::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary));
+}
+
+
+/* ==================== 24. MENU SCROLL AUR THEME ROW ==================== */
+.vertical-navbar {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.nav-top,
+.nav-menu,
+.nav-footer {
+  flex-shrink: 0;
+}
+.nav-menu {
+  flex-grow: 1;
+}
+.theme-row {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 6px 5px;
+  scrollbar-width: none;
+}
+.theme-row::-webkit-scrollbar {
+  display: none;
+}
+.theme-row .theme-btn {
+  flex-shrink: 0;
+}
+
+
+/* ==================== 25. X KA COLOR AUR AAKHRI COLOR BAR SETTING ==================== */
+.wordmark b {
+  color: var(--accent, var(--primary));
+  text-shadow: none;
+}
+.wordmark::after {
+  background: linear-gradient(90deg, transparent, var(--accent, var(--primary)));
+}
+.swatch.active,
+.modal-apply-btn {
+  border-color: var(--accent, var(--primary));
+}
+.color-row {
+  justify-content: space-between;
+  gap: 4px;
+}
+
+/* ==================== SAB DEVICE PAR PHONE JAISA SIZE, DELETE POPUP CENTER ==================== */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.del-overlay,
+.picker-modal-overlay {
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 50px 16px 16px;
+}
+.del-card,
+.picker-modal-card {
+  margin: auto;
+}
+
+/* Sirf badi screen (computer) ke liye: beech mein 480px ka phone jaisa column */
+@media (min-width: 481px) {
+  html {
+    background: #e2e8f0;
+  }
+  body {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg);
+  }
+  .vertical-navbar {
+    right: calc(50% - 240px);
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+  .vertical-navbar:not(.mobile-open) {
+    visibility: hidden;
+  }
+}
