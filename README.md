@@ -4,18 +4,6 @@ A clean, mobile-first user directory that runs entirely in the browser. No serve
 
 **Live demo:** https://omxgolu.github.io/DirectoryX/
 
-## Real view
-
-| Home | User list | Delete confirm |
-|:---:|:---:|:---:|
-| <img src="screenshots/home.png" width="240" alt="Add user form"> | <img src="screenshots/table.png" width="240" alt="User table"> | <img src="screenshots/delete.png" width="240" alt="Delete popup"> |
-
-| Side menu | Theme | Color wheel |
-|:---:|:---:|:---:|
-| <img src="screenshots/menu.png" width="240" alt="Side menu"> | <img src="screenshots/theme.png" width="240" alt="Purple theme"> | <img src="screenshots/color-wheel.png" width="240" alt="Color wheel"> |
-
-*Screenshots use sample data.*
-
 ## Features
 
 - Add users with name, email, Login/Logout status and photo
