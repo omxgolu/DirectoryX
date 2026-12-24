@@ -235,5 +235,10 @@ HTML FILE - hisson ki list:
 
     <!-- ==================== 13. JAVASCRIPT CONNECT ==================== -->
     <script src="script.js"></script>
+    <script>
+  if (matchMedia("(pointer: coarse)").matches && innerWidth > 500) {
+    document.documentElement.style.zoom = innerWidth / 480;
+  }
+    </script>
   </body>
 </html>
